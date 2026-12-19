@@ -3,160 +3,180 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DropToTV: drop your videos, watch them on Apple TV</title>
+  <title>DropToTV: MKV in, Apple TV out</title>
   <meta name="description" content="DropToTV is a free macOS app that makes any video playable on Apple TV and tags it with series, season, episode, title, summary and artwork from TMDB.">
+  <meta name="theme-color" content="#f3f1ec">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="alternate" hreflang="en" href="https://droptotv.github.io/">
   <link rel="alternate" hreflang="fr" href="https://droptotv.github.io/fr/">
   <meta property="og:title" content="DropToTV">
-  <meta property="og:description" content="Drop your videos, watch them on Apple TV with full metadata.">
+  <meta property="og:description" content="MKV in, Apple TV out. Drop your videos, watch them on Apple TV with full metadata.">
   <meta property="og:image" content="https://droptotv.github.io/assets/icon.png">
+  <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <header class="wrap nav">
-    <a class="brand" href="./"><img src="assets/icon.png" alt="">DropToTV</a>
-    <nav class="nav-links">
-      <a href="#features">Features</a>
-      <a href="#how">How it works</a>
-      <a href="#install">Install</a>
-      <a class="lang" href="fr/" hreflang="fr" lang="fr">Français</a>
-    </nav>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="./"><img src="assets/icon.png" alt="">DropToTV</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#spec">/spec</a>
+        <a href="#app">/app</a>
+        <a href="#tracks">/tracks</a>
+        <a href="#install">/install</a>
+        <a href="fr/" hreflang="fr" lang="fr">/fr</a>
+        <a class="nav-cta" href="https://github.com/DropToTV/droptotv.github.io/releases/latest">Download ↓</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <div class="wrap hero">
-      <img class="icon" src="assets/icon.png" alt="DropToTV icon">
-      <h1>Drop your videos.<br><span class="accent">Watch them on Apple TV.</span></h1>
-      <p class="lead">DropToTV is a macOS app that makes any video playable on Apple TV and fills in its metadata: series, season, episode, title, summary, network and artwork.</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="https://github.com/DropToTV/droptotv.github.io/releases/latest">Download for macOS</a>
-        <a class="btn btn-ghost" href="#how">See how it works</a>
+    <section class="wrap hero">
+      <div class="hero-title">
+        <p class="kicker">macOS 13+ · free · powered by ffmpeg</p>
+        <h1>MKV in.<br>Apple TV <span class="accent">out.</span></h1>
       </div>
-      <small>Free · macOS 13 Ventura or later</small>
+      <div class="hero-side">
+        <p class="lead">DropToTV turns any video into a clean <code>.m4v</code> the TV app plays natively, tagged with series, season, episode, title, summary, network and artwork.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/DropToTV/droptotv.github.io/releases/latest">Download for macOS</a>
+          <a class="btn btn-ghost" href="#spec">Read the spec</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="queue" role="img" aria-label="Example queue: four badly named video files become properly named Apple TV episodes and movies.">
+        <p class="queue-head"><span>queue</span><span>·</span><span>4 files</span><span>·</span><span>output: next to original</span></p>
+        <ol>
+          <li><span class="from">Harbor.Lights.S02E01.1080p.WEB.x265-GRP.mkv</span><span class="arrow">→</span><span>Harbor Lights - S02E01 - The Tide Turns.m4v</span><span class="status s-run">remux 62%</span></li>
+          <li><span class="from">Copper Valley - 1x04 - Dry Season.avi</span><span class="arrow">→</span><span>Copper Valley - S01E04 - Dry Season.m4v</span><span class="status s-warn">needs review</span></li>
+          <li><span class="from">[Group] Paper Moons - S01E05 (1080p).mkv</span><span class="arrow">→</span><span>Paper Moons - S01E05 - Ink.m4v</span><span class="status">ready</span></li>
+          <li><span class="from">The.Last.Night.Train.1971.1080p.BluRay.mkv</span><span class="arrow">→</span><span>The Last Night Train (1971).m4v</span><span class="status s-done">done ✓</span></li>
+        </ol>
+      </div>
     </div>
 
-    <section id="features">
-      <div class="wrap">
-        <h2>Everything the TV app expects</h2>
-        <p class="sub">Your files come out as clean <code>.m4v</code> files that the Apple TV app plays natively and shows with the right poster, episode name and summary.</p>
-        <div class="grid">
-          <div class="card">
-            <div class="ico">⚡</div>
-            <h3>Fast, lossless remux</h3>
-            <p>H.264 and HEVC video is copied, not re-encoded. Converting an MKV to MP4 takes seconds and keeps the original quality.</p>
-          </div>
-          <div class="card">
-            <div class="ico g">🏷️</div>
-            <h3>Automatic metadata</h3>
-            <p>Series, season, episode, title, summaries, network, genre and 16:9 artwork from TMDB, with TVmaze as a fallback for shows.</p>
-          </div>
-          <div class="card">
-            <div class="ico">🔊</div>
-            <h3>Audio that just plays</h3>
-            <p>AAC, AC3 and E-AC3 are kept. DTS, TrueHD, FLAC or Opus become E-AC3 5.1, so surround sound still works.</p>
-          </div>
-          <div class="card">
-            <div class="ico g">💬</div>
-            <h3>Subtitles included</h3>
-            <p>Embedded SRT, ASS and WebVTT tracks, plus <code>.srt</code> files next to the video, become selectable subtitles with the right language.</p>
-          </div>
-          <div class="card">
-            <div class="ico">📂</div>
-            <h3>Watched folders</h3>
-            <p>Point DropToTV at your downloads folder: new videos are picked up as soon as they finish downloading.</p>
-          </div>
-          <div class="card">
-            <div class="ico g">📺</div>
-            <h3>Straight into the TV app</h3>
-            <p>Optionally add each finished file to the TV app and move the original to the Trash. A compact mode keeps an eye on the queue.</p>
-          </div>
+    <section id="spec" class="wrap section">
+      <div class="section-head">
+        <span class="section-num">§1 Spec</span>
+        <h2>Six things it does so you don’t have to.</h2>
+      </div>
+      <div class="spec">
+        <div class="spec-item">
+          <div class="spec-meta"><span>01</span><span class="tag">remux</span></div>
+          <h3>Lossless, in seconds</h3>
+          <p>H.264 and HEVC video is copied into MP4, not re-encoded. Converting an MKV takes seconds and keeps the original quality.</p>
+        </div>
+        <div class="spec-item">
+          <div class="spec-meta"><span>02</span><span class="tag">tmdb · tvmaze</span></div>
+          <h3>Metadata that sticks</h3>
+          <p>Series, season, episode, title, summaries, network, genre and 16:9 artwork from TMDB, with TVmaze as a fallback for shows.</p>
+        </div>
+        <div class="spec-item">
+          <div class="spec-meta"><span>03</span><span class="tag">e-ac3</span></div>
+          <h3>Surround preserved</h3>
+          <p>AAC, AC3 and E-AC3 are kept. DTS, TrueHD, FLAC or Opus multichannel become E-AC3 5.1, so surround sound still works.</p>
+        </div>
+        <div class="spec-item">
+          <div class="spec-meta"><span>04</span><span class="tag">subtitles</span></div>
+          <h3>Subtitles you can pick</h3>
+          <p>Embedded SRT, ASS and WebVTT tracks, plus <code>.srt</code> files next to the video, become selectable subtitles with the right language.</p>
+        </div>
+        <div class="spec-item">
+          <div class="spec-meta"><span>05</span><span class="tag">watch</span></div>
+          <h3>Watched folders</h3>
+          <p>Point DropToTV at your downloads folder: new videos are picked up as soon as they finish downloading.</p>
+        </div>
+        <div class="spec-item">
+          <div class="spec-meta"><span>06</span><span class="tag">tv app</span></div>
+          <h3>Straight to the TV app</h3>
+          <p>Optionally add each finished file to the TV app and move the original to the Trash. A compact mode keeps an eye on the queue.</p>
         </div>
       </div>
     </section>
 
-    <section id="how">
-      <div class="wrap">
-        <h2>How it works</h2>
-        <p class="sub">No settings to learn. Drop files, check the matches, done.</p>
-        <div class="steps">
-          <div class="step">
-            <h3>Drop your videos</h3>
-            <p>Drag files or a whole folder onto the window, or let a watched folder add them for you.</p>
-          </div>
-          <div class="step">
-            <h3>DropToTV finds the show</h3>
-            <p>It reads the file name, looks the episode up on TMDB or TVmaze and asks you only when a match is ambiguous.</p>
-          </div>
-          <div class="step">
-            <h3>Watch on Apple TV</h3>
-            <p>You get <code>Show - S01E02 - Title.m4v</code> with artwork and summary, ready for the TV app, Home Sharing or Infuse.</p>
-          </div>
-        </div>
+    <section id="app" class="wrap section">
+      <div class="section-head">
+        <span class="section-num">§2 The app</span>
+        <h2>One window. Grouped by show. Asks only when unsure.</h2>
+      </div>
+      <figure class="shot">
+        <img src="assets/app-window.webp" width="1040" height="660" loading="lazy" alt="The DropToTV window: a sidebar with queue filters and watched folders, episodes grouped by show with conversion details and progress, and a details panel with artwork, title and summary.">
+        <figcaption>Show names and artwork are illustrative.</figcaption>
+      </figure>
+    </section>
+
+    <section id="how" class="wrap section">
+      <div class="section-head">
+        <span class="section-num">§3 Workflow</span>
+        <h2>Drop files, check the matches, done.</h2>
+      </div>
+      <ol class="steps">
+        <li><span class="n">01</span><h3>Drop your videos</h3><p>Drag files or a whole folder onto the window, or let a watched folder add them for you.</p></li>
+        <li><span class="n">02</span><h3>DropToTV finds the show</h3><p>It reads the file name, looks the episode up on TMDB or TVmaze and asks you only when a match is ambiguous.</p></li>
+        <li><span class="n">03</span><h3>Watch on Apple TV</h3><p>You get <code>Show - S01E02 - Title.m4v</code> with artwork and summary, ready for the TV app, Home Sharing or Infuse.</p></li>
+      </ol>
+    </section>
+
+    <section id="names" class="wrap section">
+      <div class="section-head">
+        <span class="section-num">§4 Names</span>
+        <h2>Understands real-world file names.</h2>
+      </div>
+      <p class="names-note">Scene names, fansub tags, folders per season: if a human can read it, DropToTV usually can too. When it can’t, a manual search fixes it in a click.</p>
+      <div class="names">
+        <code>Breaking.Bad.S01E02.720p.mkv</code>
+        <code>Doctor.Who.2005.S03E10.mkv</code>
+        <code>The Office (US) - 2x05 - Halloween.avi</code>
+        <code>[Group] Show - S01E05 (1080p).mkv</code>
+        <code>Show/Season 1/S01E03.mkv</code>
+        <code>Movie.1971.1080p.BluRay.mkv</code>
       </div>
     </section>
 
-    <section id="names">
-      <div class="wrap">
-        <h2>Understands real-world file names</h2>
-        <p class="sub">Scene names, fansub tags, folders per season: if a human can read it, DropToTV usually can too. When it can't, a manual search fixes it in a click.</p>
-        <div class="names">
-          <code>Breaking.Bad.S01E02.720p.mkv</code>
-          <code>Doctor.Who.2005.S03E10.mkv</code>
-          <code>The Office (US) - 2x05 - Halloween.avi</code>
-          <code>[Group] Show - S01E05 (1080p).mkv</code>
-          <code>Show/Season 1/S01E03.mkv</code>
-          <code>Movie.1971.1080p.BluRay.mkv</code>
-        </div>
+    <section id="tracks" class="wrap section">
+      <div class="section-head">
+        <span class="section-num">§5 Tracks</span>
+        <h2>Copy what plays. Convert what doesn’t.</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Input</th><th>Action</th><th>Output</th></tr></thead>
+          <tbody>
+            <tr><td>H.264 8-bit, HEVC 8/10-bit video</td><td class="act act-copy">COPY</td><td class="out">Same stream, MP4 container</td></tr>
+            <tr><td>Other video (XviD, VC-1, AV1, H.264 10-bit…)</td><td class="act act-encode">ENCODE</td><td class="out">HEVC or H.264, hardware accelerated</td></tr>
+            <tr><td>AAC, AC3, E-AC3, ALAC, MP3 audio</td><td class="act act-copy">COPY</td><td class="out">Unchanged</td></tr>
+            <tr><td>DTS, TrueHD, FLAC, Opus multichannel</td><td class="act act-encode">ENCODE</td><td class="out">E-AC3 640k, up to 5.1</td></tr>
+            <tr><td>Text subtitles (SRT, ASS, WebVTT)</td><td class="act act-convert">CONVERT</td><td class="out">Selectable subtitles in the TV app</td></tr>
+            <tr><td>Chapters</td><td class="act act-copy">COPY</td><td class="out">Kept</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <section id="conversion">
-      <div class="wrap">
-        <h2>What happens to each track</h2>
-        <p class="sub">DropToTV only re-encodes what Apple TV can't play. Everything else is copied as is.</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Track</th><th>Result</th></tr></thead>
-            <tbody>
-              <tr><td>H.264 8-bit, HEVC 8/10-bit video</td><td class="ok">Copied</td></tr>
-              <tr><td>Other video (XviD, VC-1, AV1, H.264 10-bit…)</td><td class="re">Re-encoded (HEVC or H.264, hardware accelerated)</td></tr>
-              <tr><td>AAC, AC3, E-AC3, ALAC, MP3 audio</td><td class="ok">Copied</td></tr>
-              <tr><td>DTS, TrueHD, FLAC, Opus multichannel</td><td class="re">E-AC3 640k (up to 5.1)</td></tr>
-              <tr><td>Text subtitles (SRT, ASS, WebVTT)</td><td class="ok">Kept as selectable subtitles</td></tr>
-              <tr><td>Chapters</td><td class="ok">Kept</td></tr>
-            </tbody>
-          </table>
+    <section id="install" class="install">
+      <div class="wrap install-inner">
+        <div class="install-text">
+          <span class="section-num">§6 Install</span>
+          <h2>Three steps, about two minutes.</h2>
+          <p>DropToTV uses <a href="https://ffmpeg.org">ffmpeg</a> under the hood, installed with <a href="https://brew.sh">Homebrew</a>.</p>
+          <p>The app is not notarized yet: on first launch, open System Settings → Privacy &amp; Security → Open Anyway, or remove the quarantine flag.</p>
+          <p>A free <a href="https://www.themoviedb.org/settings/api">TMDB key</a> is recommended for movies and localized metadata. Without one, shows are still recognized through TVmaze.</p>
         </div>
-      </div>
-    </section>
+<pre class="terminal"><span class="c"># 1. install ffmpeg</span>
+<span class="p">$</span> brew install ffmpeg
 
-    <section id="install">
-      <div class="wrap">
-        <h2>Install</h2>
-        <p class="sub">DropToTV uses ffmpeg under the hood. A free TMDB API key is recommended for movies and localized metadata.</p>
-        <div class="install">
-          <div class="card">
-            <h3>1. Install ffmpeg</h3>
-            <p>With <a href="https://brew.sh">Homebrew</a>:</p>
-            <pre><code>brew install ffmpeg</code></pre>
-          </div>
-          <div class="card">
-            <h3>2. Open the app</h3>
-            <p>Move DropToTV to Applications. The app is not notarized yet: on first launch, open <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, or run:</p>
-            <pre><code>xattr -dr com.apple.quarantine /Applications/DropToTV.app</code></pre>
-          </div>
-          <div class="card">
-            <h3>3. Add a TMDB key</h3>
-            <p>Get a free key on <a href="https://www.themoviedb.org/settings/api">themoviedb.org</a> and paste it in <strong>Settings (⌘,)</strong>. Without a key, shows are still recognized through TVmaze.</p>
-          </div>
-        </div>
+<span class="c"># 2. first launch</span>
+<span class="p">$</span> xattr -dr com.apple.quarantine /Applications/DropToTV.app
+
+<span class="c"># 3. Settings (⌘,) → paste your TMDB key</span></pre>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <div class="wrap">
       <span>© 2026 DropToTV</span>
       <span>Metadata by <a href="https://www.themoviedb.org">TMDB</a> and <a href="https://www.tvmaze.com">TVmaze</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
