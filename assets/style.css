@@ -40,7 +40,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
@@ -68,8 +68,16 @@ p code {
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
 @media (max-width: 640px) { .wrap { padding: 0 20px; } }
 
-/* header */
-.site-header { border-bottom: 1px solid var(--line); }
+/* header (sticky: stays visible while scrolling, under the consent banner) */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(243, 241, 236, 0.92);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--line);
+}
 .nav {
   display: flex;
   flex-wrap: wrap;
@@ -97,6 +105,23 @@ p code {
   border-radius: 6px;
 }
 .nav-links .nav-cta:hover { background: var(--accent); color: #fff; }
+
+/* small screens: keep the sticky header compact (brand + Download on one row,
+   section links on a single row that scrolls sideways if needed) */
+@media (max-width: 640px) {
+  html { scroll-padding-top: 104px; }
+  .nav { position: relative; gap: 10px; padding-top: 12px; padding-bottom: 10px; }
+  .nav-links {
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links .nav-cta { position: absolute; top: 9px; right: 20px; padding: 8px 14px; }
+}
 
 /* buttons */
 .btn {
